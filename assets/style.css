@@ -94,6 +94,7 @@ section + section { border-top: 1px solid var(--line); }
 
 /* App page */
 .app-hero { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+.app-hero-solo { grid-template-columns: 1fr; }
 .app-hero .app-icon { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 22px; }
 .app-hero .actions { margin-top: 28px; }
 .release-meta { font-size: 14px; color: var(--muted); margin: 12px 0 0; }

@@ -13,11 +13,12 @@ scripts/release.sh          Build MacIsland's .dmg and publish it to GitHub Rele
 
 ## Still to do
 
-- [ ] Write the **About** text in `index.html`.
-- [ ] Put the email you want public in `index.html` (`you@example.com`).
-- [ ] Add a screenshot as `assets/apps/macisland/screenshot.png` and swap the placeholder
-      in `apps/macisland/index.html` for the commented-out `<img>` tag.
-- [ ] Publish the first release (below). Until then the Download buttons return 404.
+These are hidden (commented out) until they have real content:
+
+- [ ] **About:** write the text and uncomment the section and its nav link in `index.html`.
+- [ ] **Email:** uncomment the "Email me" button in `index.html` with the address you want public.
+- [ ] **Screenshot:** save it as `assets/apps/macisland/screenshot.png`, then in
+      `apps/macisland/index.html` remove `app-hero-solo` and uncomment the window block.
 
 ## How downloads work
 
