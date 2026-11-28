@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacIsland</title>
+  <meta name="description" content="MacIsland: a Dynamic Island for macOS. Music, battery, unread counts and alerts around the notch. Free download.">
+  <link rel="icon" href="/assets/apps/macisland/icon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/release.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Sujith</a>
+      <nav class="nav">
+        <a href="/#apps">Apps</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap app-hero">
+      <div>
+        <img class="app-icon" src="/assets/apps/macisland/icon.png" alt="MacIsland icon">
+        <h1>MacIsland</h1>
+        <p class="lede">A Dynamic Island for your Mac. What's playing, your battery, unread messages and alerts grow out of the notch, just like on iPhone.</p>
+        <div class="actions">
+          <!-- Always points at the newest release on GitHub. -->
+          <a class="btn btn-primary btn-lg" href="https://github.com/sujithx1/mac-land/releases/latest/download/MacIsland.dmg">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12"/></svg>
+            Download for Mac
+          </a>
+          <a class="btn btn-lg" href="https://github.com/sujithx1/mac-land">View source</a>
+        </div>
+        <p class="release-meta">Free · macOS 13 Ventura or later · Apple silicon</p>
+        <p class="release-meta" data-gh-release="sujithx1/mac-land" hidden>
+          Version <span data-version></span> · <span data-size></span> · Updated <span data-date></span>
+        </p>
+      </div>
+
+      <div class="window">
+        <div class="window-bar"><i></i><i></i><i></i></div>
+        <div class="window-body">
+          <!-- Replace with: <img src="/assets/apps/macisland/screenshot.png" alt="MacIsland expanded under the MacBook notch"> -->
+          <span>Screenshot goes here<br><code>assets/apps/macisland/screenshot.png</code></span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head"><h2>What it does</h2></div>
+        <div class="features">
+          <div>
+            <h3>Lives in the notch</h3>
+            <p>Grows out of the camera notch on a MacBook and floats as a pill on external displays. Show it on one screen or all of them.</p>
+          </div>
+          <div>
+            <h3>Music and downloads</h3>
+            <p>See what's playing on YouTube, YouTube Music, Spotify, SoundCloud or Apple Music in Brave or Chrome. Play, pause, skip and seek from the island.</p>
+          </div>
+          <div>
+            <h3>Unread counts</h3>
+            <p>Mail 3, Messages 12: the badges from your Dock, with each app's icon. Click one to open that app.</p>
+          </div>
+          <div>
+            <h3>Charger and headphones</h3>
+            <p>Plug in or connect your AirPods and the island briefly widens to show the battery level.</p>
+          </div>
+          <div>
+            <h3>Camera and mic dot</h3>
+            <p>A green dot while any app uses the camera, orange while one records from the microphone.</p>
+          </div>
+          <div>
+            <h3>Touch ID lock</h3>
+            <p>Hide your music, downloads and notifications until you unlock with Touch ID, with a Face ID style animation.</p>
+          </div>
+        </div>
+        <p class="muted" style="margin:32px 0 0">And a little character lives below the island: Skyline the climbing hero, or a spider on a silk thread. Both dance when music plays.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap two-col">
+        <div>
+          <h2 style="margin-bottom:18px">Install</h2>
+          <ol class="steps">
+            <li>Download <code>MacIsland.dmg</code>, open it and drag <strong>MacIsland</strong> into <strong>Applications</strong>.</li>
+            <li>Open MacIsland. It lives in the menu bar, with no Dock icon.</li>
+            <li>For unread counts, turn on <strong>MacIsland Helper</strong> in <em>System Settings → Privacy &amp; Security → Accessibility</em>.</li>
+            <li>To start it automatically: menu bar icon → <strong>Open at Login</strong>.</li>
+          </ol>
+
+          <!-- Delete this note once builds are signed with a Developer ID and notarized (see README). -->
+          <div class="note">
+            <strong>If macOS says it can't verify the developer</strong>
+            Open <em>System Settings → Privacy &amp; Security</em>, scroll down and click
+            <em>Open Anyway</em> next to MacIsland. You only need to do this once.
+          </div>
+        </div>
+        <div>
+          <h2 style="margin-bottom:18px">Music in your browser</h2>
+          <p style="margin-top:0">Music and downloads come from a small browser extension, <strong>MacIsland Connector</strong>, for Brave or Chrome.</p>
+          <ol class="steps">
+            <li><a href="https://github.com/sujithx1/mac-land/releases/latest/download/MacIsland-Connector.zip">Download the extension</a> and unzip it.</li>
+            <li>Open <code>brave://extensions</code> or <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>.</li>
+            <li>Click <strong>Load unpacked</strong> and choose the unzipped folder.</li>
+          </ol>
+          <p class="muted">The extension only talks to MacIsland on your own Mac.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap two-col">
+        <div>
+          <h2 style="margin-bottom:18px">Private by design</h2>
+          <ol class="steps" style="list-style:none;padding:0">
+            <li>Touch ID and your password are checked by macOS. MacIsland never sees them.</li>
+            <li>The helper reads only Dock badge counts, app names and icons, never message contents.</li>
+            <li>The camera and mic dot never opens your camera or microphone.</li>
+          </ol>
+        </div>
+        <div>
+          <h2 style="margin-bottom:18px">Requirements</h2>
+          <ol class="steps" style="list-style:none;padding:0">
+            <li>macOS 13 Ventura or later (camera and mic dot: 14.2 or later)</li>
+            <li>A Mac with Apple silicon (M1 or newer)</li>
+            <li>Best on a MacBook with a notch; works on any display</li>
+            <li>Brave or Chrome for music and downloads</li>
+          </ol>
+          <p class="muted" style="margin-top:18px">Found a bug? Open an issue on <a href="https://github.com/sujithx1/mac-land/issues">GitHub</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Sujith</span>
+      <a href="/">Home</a>
+    </div>
+  </footer>
+</body>
+</html>

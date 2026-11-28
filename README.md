@@ -1,0 +1,97 @@
+# Sujith's website
+
+Plain HTML and CSS with no build step. Any static host can serve it.
+
+```
+index.html                  Home: intro, app list, about, contact
+apps/macisland/index.html   MacIsland page with Download buttons
+assets/style.css            All styling (light + dark mode)
+assets/release.js           Shows the latest version/size from GitHub Releases
+assets/apps/macisland/      App icon (+ add screenshot.png here)
+scripts/release.sh          Build MacIsland's .dmg and publish it to GitHub Releases
+```
+
+## Still to do
+
+- [ ] Write the **About** text in `index.html`.
+- [ ] Put the email you want public in `index.html` (`you@example.com`).
+- [ ] Add a screenshot as `assets/apps/macisland/screenshot.png` and swap the placeholder
+      in `apps/macisland/index.html` for the commented-out `<img>` tag.
+- [ ] Publish the first release (below). Until then the Download buttons return 404.
+
+## How downloads work
+
+The buttons link to fixed URLs on the public repo `sujithx1/mac-land`:
+
+```
+https://github.com/sujithx1/mac-land/releases/latest/download/MacIsland.dmg
+https://github.com/sujithx1/mac-land/releases/latest/download/MacIsland-Connector.zip
+```
+
+`latest` always serves the newest release, so the website never needs editing for a new version.
+The repo must stay public, or visitors can't download.
+
+## Publishing a release of MacIsland
+
+Needs the GitHub CLI: `brew install gh`, then `gh auth login`.
+
+1. Bump `"version"` in MacIsland's `package.json`, commit and push.
+2. Move the private character out of the project (the script refuses to build while it exists,
+   because the DMG would include it):
+
+   ```bash
+   mv ~/sujith/macisland/src/renderer/src/components/island/personal ~/macisland-personal
+   ```
+
+3. Build and publish:
+
+   ```bash
+   ./scripts/release.sh --publish
+   ```
+
+   Without `--publish` it only builds `dist/release/MacIsland.dmg` and
+   `dist/release/MacIsland-Connector.zip` inside the MacIsland project.
+
+4. Move the character back:
+
+   ```bash
+   mv ~/macisland-personal ~/sujith/macisland/src/renderer/src/components/island/personal
+   ```
+
+## Removing the "can't verify the developer" warning
+
+MacIsland is signed ad-hoc (`identity: '-'` in `electron-builder.yml`), so people who download it
+must click **Open Anyway** once. To remove that step:
+
+1. Join the Apple Developer Program ($99/year) and create a **Developer ID Application**
+   certificate (Xcode → Settings → Accounts → Manage Certificates).
+2. In `electron-builder.yml`, remove `identity: '-'`, set `hardenedRuntime: true`, add
+   entitlements for Electron (`com.apple.security.cs.allow-jit`) and `notarize: true`.
+3. Make sure the Swift helper and `macisland-device-watch` get signed with the same identity.
+4. Set `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID` before `npm run dist`.
+
+Then delete the "If macOS says it can't verify the developer" note from the app page.
+
+## Putting the site online
+
+Any of these work for free:
+
+- **Vercel / Netlify / Cloudflare Pages:** push this folder to a GitHub repo, import it,
+  leave the build command empty and the output directory as the root.
+- **GitHub Pages:** push to a repo named `sujithx1.github.io`; it's then live at
+  `https://sujithx1.github.io`.
+
+Add your own domain in the host's dashboard and set the DNS records it shows you.
+
+Preview locally:
+
+```bash
+python3 -m http.server 4173
+```
+
+## Adding another app
+
+1. Copy `apps/macisland/` to `apps/<new-app>/` and edit it.
+2. Add its icon under `assets/apps/<new-app>/`.
+3. Copy the `<article class="app-card">` block in `index.html`.
+4. Give it its own release script, or generalize `scripts/release.sh`.
