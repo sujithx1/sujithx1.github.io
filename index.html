@@ -10,20 +10,23 @@
   <meta property="og:title" content="Sujith">
   <meta property="og:description" content="Apps for the Mac: MacIsland and Lumio. Free to download.">
   <meta property="og:image" content="https://sujithx1.github.io/assets/avatar.png">
-  <link rel="stylesheet" href="/assets/style.css?v=3">
-  <script>document.documentElement.classList.add("js")</script>
-  <script src="/assets/site.js?v=2" defer></script>
-  <script src="/assets/release.js?v=2" defer></script>
+  <link rel="stylesheet" href="/assets/style.css?v=4">
+  <script>(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}})()</script>
+  <script src="/assets/site.js?v=4" defer></script>
+  <script src="/assets/release.js?v=4" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/"><img src="/assets/avatar.png" alt="">Sujith</a>
-      <nav class="nav">
+      <div class="header-right">
+        <nav class="nav">
         <a href="#apps">Apps</a>
         <!-- <a href="#about">About</a> -->
         <a href="#contact">Contact</a>
       </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      </div>
     </div>
   </header>
 
@@ -51,27 +54,55 @@
             <li data-gh-downloads="sujithx1/mac-land sujithx1/Lumio" hidden><span data-count></span> <span data-noun>downloads</span></li>
           </ul>
         </div>
-
-        <!-- Illustration of MacIsland on a MacBook; it cycles through the island's views. -->
-        <div class="screen" aria-hidden="true">
-          <div class="menubar"><span>Finder</span><span>9:41</span></div>
-          <div class="island" data-cycle="music charging messages">
-            <div class="view v-music">
-              <div class="art"></div>
-              <div class="info"><b>Now playing</b><small>From your browser</small><div class="bar"></div></div>
-              <div class="eq"><i></i><i></i><i></i><i></i></div>
+        <!-- Both apps at a desk: MacIsland runs on the MacBook, then Lumio sends an effect from the iPhone. -->
+        <div class="hero-visual" data-app="macisland">
+          <div class="scene" aria-hidden="true">
+            <div class="screen">
+              <div class="menubar"><span>Finder</span><span>9:41</span></div>
+              <div class="island">
+                <div class="view v-music">
+                  <div class="art"></div>
+                  <div class="info"><b>Now playing</b><small>From your browser</small><div class="bar"></div></div>
+                  <div class="eq"><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="view v-charging">
+                  <span class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Charging</span>
+                  <span class="batt">82%<i></i></span>
+                </div>
+                <div class="view v-messages">
+                  <span class="app"><i style="background:linear-gradient(160deg,#5fb3ff,#2563eb)"></i><em>3</em>Mail</span>
+                  <span class="app"><i style="background:linear-gradient(160deg,#6ee7a0,#16a34a)"></i><em>12</em>Messages</span>
+                  <span class="app"><i style="background:linear-gradient(160deg,#fde68a,#f59e0b)"></i><em>1</em>Notes</span>
+                </div>
+              </div>
+              <div class="burst"><b></b><i style="--a:0deg"></i><i style="--a:45deg"></i><i style="--a:90deg"></i><i style="--a:135deg"></i><i style="--a:180deg"></i><i style="--a:225deg"></i><i style="--a:270deg"></i><i style="--a:315deg"></i><em>Fireworks from iPhone</em></div>
+              <div class="dock"><i></i><i></i><i></i><i></i><i></i></div>
             </div>
-            <div class="view v-charging">
-              <span class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Charging</span>
-              <span class="batt">82%<i></i></span>
+            <div class="base"></div>
+            <div class="phone">
+              <div class="phone-card"><img src="/assets/apps/lumio/icon.png" alt=""><b>Fireworks</b><small>Flick up to send</small></div>
             </div>
-            <div class="view v-messages">
-              <span class="app"><i style="background:linear-gradient(160deg,#5fb3ff,#2563eb)"></i><em>3</em>Mail</span>
-              <span class="app"><i style="background:linear-gradient(160deg,#6ee7a0,#16a34a)"></i><em>12</em>Messages</span>
-              <span class="app"><i style="background:linear-gradient(160deg,#fde68a,#f59e0b)"></i><em>1</em>Notes</span>
-            </div>
+            <svg class="scene-fx" viewBox="0 0 600 380" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="75" y1="282" x2="370" y2="158">
+                  <stop offset="0" stop-color="#7c5cff" stop-opacity="0"/>
+                  <stop offset=".45" stop-color="#7c5cff"/>
+                  <stop offset="1" stop-color="#22d3ee"/>
+                </linearGradient>
+                <filter id="starglow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+              </defs>
+              <path class="trail" pathLength="1" d="M75 282 C 90 60, 280 10, 370 158"/>
+              <g class="star" opacity="0">
+                <path d="M0 -15 Q2 -2 15 0 Q2 2 0 15 Q-2 2 -15 0 Q-2 -2 0 -15Z" fill="#7dd3fc" filter="url(#starglow)"/>
+                <path d="M0 -11 Q1.6 -1.6 11 0 Q1.6 1.6 0 11 Q-1.6 1.6 -11 0 Q-1.6 -1.6 0 -11Z" fill="#fff"/>
+                <animateMotion class="fly" begin="indefinite" dur="1s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1" path="M75 282 C 90 60, 280 10, 370 158"/>
+              </g>
+            </svg>
           </div>
-          <div class="dock"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="scene-tags">
+            <a href="/apps/macisland/" data-for="macisland"><img src="/assets/apps/macisland/icon.png" alt="">MacIsland <span>Dynamic Island</span></a>
+            <a href="/apps/lumio/" data-for="lumio"><img src="/assets/apps/lumio/icon.png" alt="">Lumio <span>Send effects</span></a>
+          </div>
         </div>
       </div>
     </section>
