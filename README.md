@@ -5,10 +5,12 @@ Plain HTML and CSS with no build step. Any static host can serve it.
 ```
 index.html                  Home: intro, app list, about, contact
 apps/macisland/index.html   MacIsland page with Download buttons
+apps/lumio/index.html       Lumio page with Download button and effect gallery
 assets/style.css            All styling (light + dark mode)
 assets/release.js           Shows the latest version/size from GitHub Releases
-assets/apps/macisland/      App icon (+ add screenshot.png here)
-scripts/release.sh          Build MacIsland's .dmg and publish it to GitHub Releases
+assets/apps/<app>/          App icons and images
+scripts/release-macisland.sh  Build MacIsland's .dmg and publish it to GitHub Releases
+scripts/release-lumio.sh      Build Lumio's .dmg (online relay built in) and publish it
 ```
 
 ## Still to do
@@ -47,7 +49,7 @@ Needs the GitHub CLI: `brew install gh`, then `gh auth login`.
 3. Build and publish:
 
    ```bash
-   ./scripts/release.sh --publish
+   ./scripts/release-macisland.sh --publish
    ```
 
    Without `--publish` it only builds `dist/release/MacIsland.dmg` and
@@ -58,6 +60,22 @@ Needs the GitHub CLI: `brew install gh`, then `gh auth login`.
    ```bash
    mv ~/macisland-personal ~/sujith/macisland/src/renderer/src/components/island/personal
    ```
+
+## Publishing a release of Lumio
+
+1. Bump `"version"` in Lumio's `desktop/src-tauri/tauri.conf.json`, commit and push.
+2. Build and publish:
+
+   ```bash
+   ./scripts/release-lumio.sh --publish
+   ```
+
+   It checks the relay (`https://lumio-relay.onrender.com`) is up, builds the app with that
+   address built in, confirms it's in the binary, and uploads `Lumio.dmg`. Without `--publish`
+   it only builds `desktop/src-tauri/target/release/bundle/release/Lumio.dmg`.
+
+If you move the relay, rebuild with `RELAY=https://new-address ./scripts/release-lumio.sh --publish`;
+apps built for the old address stop connecting when it goes away.
 
 ## Removing the "can't verify the developer" warning
 

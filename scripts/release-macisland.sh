@@ -56,9 +56,18 @@ cp "$SRC_DMG" "$OUT/$APP_NAME.dmg"
 
 if (( PUBLISH )); then
   step "Publishing $TAG to github.com/$GH_REPO"
-  gh release create "$TAG" "$OUT/$APP_NAME.dmg" "$OUT/$APP_NAME-Connector.zip" \
-    --repo "$GH_REPO" --target "$(git rev-parse HEAD)" \
-    --title "$APP_NAME $VERSION" --generate-notes
+  # Upload into a hidden draft first, so nobody can download a half-uploaded file.
+  gh release create "$TAG" --repo "$GH_REPO" --target "$(git rev-parse HEAD)" \
+    --title "$APP_NAME $VERSION" --generate-notes --draft
+  for f in "$OUT/$APP_NAME.dmg" "$OUT/$APP_NAME-Connector.zip"; do
+    ok=0
+    for attempt in 1 2 3; do
+      echo "Uploading $(basename "$f") (attempt $attempt)"
+      if gh release upload "$TAG" "$f" --repo "$GH_REPO" --clobber; then ok=1; break; fi
+    done
+    (( ok )) || die "Upload of $f failed 3 times. The draft is still on GitHub; rerun: gh release upload $TAG $f --repo $GH_REPO --clobber"
+  done
+  gh release edit "$TAG" --repo "$GH_REPO" --draft=false
 fi
 
 step "Done"
