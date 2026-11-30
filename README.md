@@ -114,3 +114,14 @@ python3 -m http.server 4173
 2. Add its icon under `assets/apps/<new-app>/`.
 3. Copy the `<article class="app-card">` block in `index.html`.
 4. Give it its own release script, or generalize `scripts/release.sh`.
+
+## Editing styles or scripts
+
+Pages link to `style.css?v=2`, `site.js?v=2` and `release.js?v=2`. After changing one of those
+files, bump the number in all three pages (`index.html`, `apps/*/index.html`), or returning
+visitors keep the old copy for up to 10 minutes.
+
+## Download counts
+
+`assets/release.js` adds up the `.dmg` downloads of every release, as GitHub counts them, and
+shows them on the home page and app pages. Counts include your own test downloads.
