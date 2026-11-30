@@ -5,14 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MacIsland</title>
   <meta name="description" content="MacIsland: a Dynamic Island for macOS. Music, battery, unread counts and alerts around the notch. Free download.">
-  <link rel="icon" href="/assets/apps/macisland/icon.png" type="image/png">
+  <link rel="icon" href="/assets/avatar.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/avatar.png">
+  <meta property="og:title" content="MacIsland">
+  <meta property="og:description" content="A Dynamic Island for your Mac. Free download.">
+  <meta property="og:image" content="https://sujithx1.github.io/assets/apps/macisland/icon.png">
   <link rel="stylesheet" href="/assets/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/assets/site.js" defer></script>
   <script src="/assets/release.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/">Sujith</a>
+      <a class="brand" href="/"><img src="/assets/avatar.png" alt="">Sujith</a>
       <nav class="nav">
         <a href="/#apps">Apps</a>
         <a href="/#contact">Contact</a>
@@ -21,8 +27,7 @@
   </header>
 
   <main>
-    <!-- When you add a screenshot, remove "app-hero-solo" and uncomment the window below. -->
-    <div class="wrap app-hero app-hero-solo">
+    <div class="wrap app-hero">
       <div>
         <img class="app-icon" src="/assets/apps/macisland/icon.png" alt="MacIsland icon">
         <h1>MacIsland</h1>
@@ -41,53 +46,72 @@
         </p>
       </div>
 
-      <!--
-      <div class="window">
-        <div class="window-bar"><i></i><i></i><i></i></div>
-        <div class="window-body">
-          <img src="/assets/apps/macisland/screenshot.png" alt="MacIsland expanded under the MacBook notch">
+      <!-- Illustration of the island's views. To show a real screenshot instead:
+           <img class="banner" src="/assets/apps/macisland/screenshot.png" alt="MacIsland expanded under the MacBook notch"> -->
+      <div class="screen" aria-hidden="true">
+        <div class="menubar"><span>Finder</span><span>9:41</span></div>
+        <div class="island" data-cycle="music charging messages">
+          <div class="view v-music">
+            <div class="art"></div>
+            <div class="info"><b>Now playing</b><small>From your browser</small><div class="bar"></div></div>
+            <div class="eq"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="view v-charging">
+            <span class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Charging</span>
+            <span class="batt">82%<i></i></span>
+          </div>
+          <div class="view v-messages">
+            <span class="app"><i style="background:linear-gradient(160deg,#5fb3ff,#2563eb)"></i><em>3</em>Mail</span>
+            <span class="app"><i style="background:linear-gradient(160deg,#6ee7a0,#16a34a)"></i><em>12</em>Messages</span>
+            <span class="app"><i style="background:linear-gradient(160deg,#fde68a,#f59e0b)"></i><em>1</em>Notes</span>
+          </div>
         </div>
+        <div class="dock"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      -->
-
     </div>
 
     <section>
       <div class="wrap">
-        <div class="section-head"><h2>What it does</h2></div>
+        <div class="section-head reveal"><h2>What it does</h2></div>
         <div class="features">
-          <div>
+          <div class="reveal">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/><path d="M10 4v2h4V4"/></svg></span>
             <h3>Lives in the notch</h3>
             <p>Grows out of the camera notch on a MacBook and floats as a pill on external displays. Show it on one screen or all of them.</p>
           </div>
-          <div>
+          <div class="reveal">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
             <h3>Music and downloads</h3>
             <p>See what's playing on YouTube, YouTube Music, Spotify, SoundCloud or Apple Music in Brave or Chrome. Play, pause, skip and seek from the island.</p>
           </div>
-          <div>
+          <div class="reveal">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
             <h3>Unread counts</h3>
             <p>Mail 3, Messages 12: the badges from your Dock, with each app's icon. Click one to open that app.</p>
           </div>
-          <div>
+          <div class="reveal">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
             <h3>Charger and headphones</h3>
             <p>Plug in or connect your AirPods and the island briefly widens to show the battery level.</p>
           </div>
-          <div>
+          <div class="reveal">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span>
             <h3>Camera and mic dot</h3>
             <p>A green dot while any app uses the camera, orange while one records from the microphone.</p>
           </div>
-          <div>
+          <div class="reveal">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
             <h3>Touch ID lock</h3>
             <p>Hide your music, downloads and notifications until you unlock with Touch ID, with a Face ID style animation.</p>
           </div>
         </div>
-        <p class="muted" style="margin:32px 0 0">And a little character lives below the island: Skyline the climbing hero, or a spider on a silk thread. Both dance when music plays.</p>
+        <p class="muted reveal" style="margin:32px 0 0">And a little character lives below the island: Skyline the climbing hero, or a spider on a silk thread. Both dance when music plays.</p>
       </div>
     </section>
 
     <section>
       <div class="wrap two-col">
-        <div>
+        <div class="reveal">
           <h2 style="margin-bottom:18px">Install</h2>
           <ol class="steps">
             <li>Download <code>MacIsland.dmg</code>, open it and drag <strong>MacIsland</strong> into <strong>Applications</strong>.</li>
@@ -103,7 +127,7 @@
             <em>Open Anyway</em> next to MacIsland. You only need to do this once.
           </div>
         </div>
-        <div>
+        <div class="reveal">
           <h2 style="margin-bottom:18px">Music in your browser</h2>
           <p style="margin-top:0">Music and downloads come from a small browser extension, <strong>MacIsland Connector</strong>, for Brave or Chrome.</p>
           <ol class="steps">
@@ -118,22 +142,22 @@
 
     <section>
       <div class="wrap two-col">
-        <div>
+        <div class="reveal">
           <h2 style="margin-bottom:18px">Private by design</h2>
-          <ol class="steps" style="list-style:none;padding:0">
+          <ul class="steps plain">
             <li>Touch ID and your password are checked by macOS. MacIsland never sees them.</li>
             <li>The helper reads only Dock badge counts, app names and icons, never message contents.</li>
             <li>The camera and mic dot never opens your camera or microphone.</li>
-          </ol>
+          </ul>
         </div>
-        <div>
+        <div class="reveal">
           <h2 style="margin-bottom:18px">Requirements</h2>
-          <ol class="steps" style="list-style:none;padding:0">
+          <ul class="steps plain">
             <li>macOS 13 Ventura or later (camera and mic dot: 14.2 or later)</li>
             <li>A Mac with Apple silicon (M1 or newer)</li>
             <li>Best on a MacBook with a notch; works on any display</li>
             <li>Brave or Chrome for music and downloads</li>
-          </ol>
+          </ul>
           <p class="muted" style="margin-top:18px">Found a bug? Open an issue on <a href="https://github.com/sujithx1/mac-land/issues">GitHub</a>.</p>
         </div>
       </div>
@@ -142,7 +166,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>© 2026 Sujith</span>
+      <span class="who"><img src="/assets/avatar.png" alt="">© 2026 Sujith</span>
       <a href="/">Home</a>
     </div>
   </footer>
